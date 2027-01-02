@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <div className="container-page">
           {p.thumbnail && (
             <figure className="mb-14 md:mb-20">
-              <Image src={p.thumbnail.src} alt={p.thumbnail.alt} width={p.thumbnail.width} height={p.thumbnail.height} priority sizes="(min-width: 1920px) 1760px, 92vw" className="w-full border border-line" />
+              <Image src={p.thumbnail.src} alt={p.thumbnail.alt} width={p.thumbnail.width} height={p.thumbnail.height} priority quality={95} sizes="(min-width: 1920px) 1760px, 92vw" className="w-full border border-line" />
               {p.thumbnail.caption && <figcaption className="t-small mt-3">{p.thumbnail.caption}</figcaption>}
             </figure>
           )}

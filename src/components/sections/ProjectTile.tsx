@@ -10,7 +10,7 @@ import type { Project } from "@/types";
 export function ProjectTile({ project, index, featured = false }: { project: Project; index: number; featured?: boolean }) {
   const thumb = project.thumbnail;
   const visual = thumb ? (
-    <Image src={thumb.src} alt={thumb.alt} width={thumb.width} height={thumb.height} sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className={cn("w-full border border-line object-cover", featured ? "aspect-[16/9]" : "aspect-[4/3]")} />
+    <Image src={thumb.src} alt={thumb.alt} width={thumb.width} height={thumb.height} sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className={cn("w-full border border-line bg-[#0f1110] object-contain", featured ? "aspect-[16/9]" : "aspect-[4/3]")} />
   ) : (
     <ProjectPlate index={index + 1} className={featured ? "!aspect-[16/9]" : undefined} />
   );

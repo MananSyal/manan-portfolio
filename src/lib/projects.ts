@@ -40,6 +40,13 @@ export const projects: Project[] = [
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "NextAuth.js", "Zod", "Recharts", "Vercel"],
     featured: true,
     year: "2026",
+    thumbnail: {
+      src: "/projects/personal-ledger-dashboard-sample-data.webp",
+      alt: "Personal Ledger dashboard in dark mode, showing summary cards for balance, income, expenses and net savings, a six-month cash flow bar chart and an expense breakdown donut chart.",
+      width: 1896,
+      height: 912,
+      caption: "Dashboard preview using sample data. The \u201cDemo\u201d figures are not real financial records.",
+    },
     live: "https://personal-ledger-navy-chi.vercel.app",
     features: [
       "Financial dashboard summarizing balances, income and spending",

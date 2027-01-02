@@ -37,7 +37,7 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
           <div className="overflow-hidden lg:col-span-8">
             <div className="transition-transform duration-700 group-hover:scale-[1.025]">
               {lead.thumbnail ? (
-                <Image src={lead.thumbnail.src} alt={lead.thumbnail.alt} width={lead.thumbnail.width} height={lead.thumbnail.height} sizes="(min-width: 1024px) 66vw, 100vw" className="aspect-[16/10] w-full border border-line object-cover" />
+                <Image src={lead.thumbnail.src} alt={lead.thumbnail.alt} width={lead.thumbnail.width} height={lead.thumbnail.height} sizes="(min-width: 1024px) 66vw, 100vw" className="aspect-[16/10] w-full border border-line bg-[#0f1110] object-contain" />
               ) : (
                 <ProjectPlate index={1} className="!aspect-[16/10]" />
               )}

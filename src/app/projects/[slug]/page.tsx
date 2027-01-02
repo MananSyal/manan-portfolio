@@ -99,7 +99,10 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <article className="section">
         <div className="container-page">
           {p.thumbnail && (
-            <Image src={p.thumbnail.src} alt={p.thumbnail.alt} width={p.thumbnail.width} height={p.thumbnail.height} priority sizes="(min-width: 1920px) 1760px, 92vw" className="mb-14 w-full border border-line md:mb-20" />
+            <figure className="mb-14 md:mb-20">
+              <Image src={p.thumbnail.src} alt={p.thumbnail.alt} width={p.thumbnail.width} height={p.thumbnail.height} priority sizes="(min-width: 1920px) 1760px, 92vw" className="w-full border border-line" />
+              {p.thumbnail.caption && <figcaption className="t-small mt-3">{p.thumbnail.caption}</figcaption>}
+            </figure>
           )}
 
           {p.fullDescription && <Block title="Overview"><p className={prose}>{p.fullDescription}</p></Block>}

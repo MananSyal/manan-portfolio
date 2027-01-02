@@ -29,7 +29,42 @@ import type { Project } from "@/types";
  *   challenges: ["..."], decisions: ["..."], outcomes: ["..."],
  * }
  */
-export const projects: Project[] = [];
+export const projects: Project[] = [
+  {
+    slug: "personal-ledger",
+    title: "Personal Ledger",
+    shortDescription:
+      "An end-to-end personal finance platform designed to simplify financial tracking through transaction management, account organization, budgeting and insightful analytics.",
+    fullDescription:
+      "Take control of your finances. Personal Ledger is a full-stack finance application for recording income and expenses, organizing money across accounts, setting monthly budgets and understanding spending through a dashboard and analytics. Each user's records are private to their account and persisted in PostgreSQL.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "NextAuth.js", "Zod", "Recharts", "Vercel"],
+    featured: true,
+    year: "2026",
+    live: "https://personal-ledger-navy-chi.vercel.app",
+    features: [
+      "Financial dashboard summarizing balances, income and spending",
+      "Income and expense tracking, with transfers between accounts kept separate from both",
+      "Transaction management: create, edit, delete, filter and export to CSV",
+      "Account management across cash, bank, savings, credit card and wallet accounts",
+      "Monthly budgets per category, with the option to copy a previous month",
+      "Custom income and expense categories",
+      "Analytics and charts for cash flow, spending by category and trends",
+      "Secure authentication with hashed passwords and revocable sessions",
+      "User-specific data isolation on every page and API route",
+      "Responsive interface with light and dark themes",
+    ],
+    architecture:
+      "A Next.js App Router application in TypeScript with route handlers for the API, styled with Tailwind CSS. Data lives in PostgreSQL through Prisma, with users, accounts, categories, transactions and budgets modelled as related tables that cascade from the owning user. Authentication uses NextAuth.js with a credentials provider and bcrypt password hashes, and request bodies are validated with Zod. Charts are rendered with Recharts, and the app is deployed on Vercel with migrations applied at build time.",
+    decisions: [
+      "Money is stored as integer minor units (BigInt) and parsed from strings, never through floating point.",
+      "Balances are derived from the opening balance and transactions rather than stored, so editing or deleting a record cannot leave a balance out of step.",
+      "Every query is scoped to the signed-in user, and the session is checked against the database on each request.",
+      "Each form submission carries an idempotency key that the database enforces, so one submission creates one record.",
+      "Sign-in and password checks are rate limited using counters in PostgreSQL, so limits hold across serverless instances.",
+      "A Content-Security-Policy with a per-request nonce, HSTS and frame blocking are applied to responses.",
+    ],
+  },
+];
 
 export const getProjects = () => projects;
 export const getFeaturedProjects = () => projects.filter((p) => p.featured);
